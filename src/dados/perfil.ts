@@ -27,24 +27,42 @@ export const contato = {
 
 export const habilidades = [
   {
+    area: 'Linguagens',
+    itens: ['Java', 'Python', 'SQL', 'TypeScript', 'C', 'PHP'],
+  },
+  {
     area: 'Backend',
-    itens: ['Python', 'FastAPI', 'Pydantic', 'Java', 'Spring Boot', 'Spring Security', 'API REST', 'JWT'],
+    itens: [
+      'Spring Boot',
+      'Spring Security',
+      'Spring Data JPA',
+      'FastAPI',
+      'Pydantic',
+      'SQLAlchemy',
+      'APIs REST',
+      'JWT',
+      'OpenAPI/Swagger',
+    ],
   },
   {
     area: 'Bancos de dados',
-    itens: ['PostgreSQL', 'SQL', 'SQLAlchemy', 'Alembic', 'Spring Data JPA', 'Flyway'],
+    itens: ['PostgreSQL', 'MySQL', 'Flyway', 'Alembic', 'modelagem de dados'],
   },
   {
-    area: 'Dados e NLP',
-    itens: ['scikit-learn', 'TF-IDF', 'BERT', 'BERTopic', 'NLTK'],
+    area: 'Análise de dados',
+    itens: ['Pandas', 'Matplotlib', 'Seaborn', 'Jupyter'],
   },
   {
-    area: 'Testes e entrega',
-    itens: ['pytest', 'JUnit', 'Mockito', 'Vitest', 'Docker Compose', 'GitHub Actions'],
+    area: 'Aprendizado de máquina e NLP',
+    itens: ['scikit-learn', 'TensorFlow', 'OpenCV', 'BERT', 'TF-IDF', 'BERTopic', 'NLTK'],
   },
   {
-    area: 'Interface',
-    itens: ['React', 'TypeScript', 'Vite'],
+    area: 'Testes e DevOps',
+    itens: ['JUnit', 'Mockito', 'pytest', 'Vitest', 'Docker', 'Docker Compose', 'GitHub Actions', 'Git', 'Linux'],
+  },
+  {
+    area: 'Frontend',
+    itens: ['React', 'Vite', 'HTML', 'CSS'],
   },
 ]
 

@@ -76,7 +76,7 @@ export function Inicio() {
 
       <section id="habilidades" className="faixa secao" aria-labelledby="titulo-habilidades">
         <h2 id="titulo-habilidades">Habilidades</h2>
-        <p className="subtitulo">Ferramentas que usei nos projetos e na pesquisa desta página.</p>
+        <p className="subtitulo">Principais linguagens e ferramentas que conheço.</p>
         <dl className="definicoes">
           {habilidades.map((grupo) => (
             <div key={grupo.area}>
