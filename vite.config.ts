@@ -3,6 +3,9 @@ import { defineConfig, type Plugin } from 'vite'
 import { paginas, type InfoPagina } from './src/paginas/info.ts'
 
 const SITE = 'https://kelvinfv.github.io'
+/** Descreve public/og-image.png. Atualize se trocar a imagem. */
+const TEXTO_DA_IMAGEM =
+  'Kelvin Fernandes Veloso, Desenvolvedor Backend Júnior | Python, Java, Spring Boot'
 
 const escapar = (texto: string) =>
   texto.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -18,6 +21,11 @@ function cabecalho({ titulo, descricao, caminho }: InfoPagina) {
     `<meta property="og:title" content="${escapar(titulo)}" />`,
     `<meta property="og:description" content="${escapar(descricao)}" />`,
     `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${SITE}/og-image.png" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapar(TEXTO_DA_IMAGEM)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
   ].join('\n    ')
 }
 
