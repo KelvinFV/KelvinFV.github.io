@@ -1,23 +1,32 @@
+import { Etiquetas } from '../componentes/Etiquetas'
+import { Galeria } from '../componentes/Galeria'
 import type { Projeto } from '../dados/tipos'
 import { Link } from '../rotas'
 
 export function PaginaProjeto({ projeto }: { projeto: Projeto }) {
-  const { arquitetura, comoRodar } = projeto
+  const { arquitetura, comoRodar, imagens = [] } = projeto
+  const capa = imagens[0]
   return (
     <article>
       <div className="abertura">
-        <div className="faixa">
-          <p>
-            <Link href="/#projetos">Todos os projetos</Link>
-          </p>
-          <h1>{projeto.nome}</h1>
-          <p className="cargo">{projeto.resumo}</p>
-          <p>{projeto.tecnologias.join(', ')}</p>
-          <p className="acoes">
-            <a className="botao" href={projeto.repositorio}>
-              Ver código no GitHub
-            </a>
-          </p>
+        <div className="faixa abertura-interna">
+          <div>
+            <p>
+              <Link href="/#projetos">Todos os projetos</Link>
+            </p>
+            <h1>{projeto.nome}</h1>
+            <p className="cargo">{projeto.resumo}</p>
+            <Etiquetas itens={projeto.tecnologias} rotulo="Tecnologias" />
+            <p className="acoes">
+              <a className="botao" href={projeto.repositorio}>
+                Ver código no GitHub
+              </a>
+              {imagens.length > 0 && <a href="#telas">Ver telas</a>}
+            </p>
+          </div>
+          {capa && (
+            <img className="moldura" src={capa.arquivo} alt={capa.alt} width={capa.largura} height={capa.altura} />
+          )}
         </div>
       </div>
 
@@ -27,6 +36,14 @@ export function PaginaProjeto({ projeto }: { projeto: Projeto }) {
           <p key={paragrafo}>{paragrafo}</p>
         ))}
       </section>
+
+      {imagens.length > 0 && (
+        <section id="telas" className="faixa secao sem-topo">
+          <h2>Telas</h2>
+          <p className="subtitulo">Selecione uma imagem para ampliar.</p>
+          <Galeria imagens={imagens} />
+        </section>
+      )}
 
       <section className="secao fundo">
         <div className="faixa">

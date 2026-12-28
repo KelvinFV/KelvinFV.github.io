@@ -5,7 +5,7 @@ export const perfil = {
     'Construo APIs e fluxos de dados que continuam corretos quando algo dá errado: arquivo repetido, linha inválida ou dois pedidos ao mesmo tempo.',
   sobre: [
     'Sou bacharel em Ciência da Computação pela Universidade Federal de Viçosa (UFV) e busco minha vaga em backend ou em análise de dados.',
-    'Meus dois projetos partem do mesmo problema: pequenos negócios que controlam vendas, estoque e pedidos em planilhas. Em um deles trabalhei com Python e dados; no outro, com Java e transações. No TCC, comparei modelos de aprendizado de máquina para detectar cyberbullying.',
+    'O DataFlow e o StockFlow partem do mesmo problema: pequenos negócios que controlam vendas, estoque e pedidos em planilhas. No primeiro, trabalhei com Python e dados; no segundo, com Java e transações. O CashFlow usa Java e React para mostrar, a partir do extrato do banco, para onde foi o dinheiro. No TCC, comparei modelos de aprendizado de máquina para detectar cyberbullying.',
   ],
   formacao: {
     curso: 'Bacharelado em Ciência da Computação',
@@ -46,11 +46,11 @@ export const habilidades = [
   },
   {
     area: 'Bancos de dados',
-    itens: ['PostgreSQL', 'MySQL', 'Flyway', 'Alembic', 'modelagem de dados'],
+    itens: ['PostgreSQL', 'MySQL', 'Flyway', 'Alembic', 'modelagem de dados', 'DuckDB'],
   },
   {
     area: 'Análise de dados',
-    itens: ['Pandas', 'Matplotlib', 'Seaborn', 'Jupyter'],
+    itens: ['Pandas', 'Matplotlib', 'Seaborn', 'Jupyter', 'Streamlit', 'Parquet'],
   },
   {
     area: 'Aprendizado de máquina e NLP',
@@ -62,7 +62,7 @@ export const habilidades = [
   },
   {
     area: 'Frontend',
-    itens: ['React', 'Vite', 'HTML', 'CSS'],
+    itens: ['React', 'Vite', 'HTML', 'CSS', 'Recharts'],
   },
 ]
 

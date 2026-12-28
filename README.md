@@ -42,7 +42,8 @@ Nome, cargo, habilidades, formação e pesquisa ficam no mesmo arquivo.
 1. Abra `src/dados/projetos.ts`.
 2. Copie um projeto existente, cole no fim da lista e troque os textos.
 3. Dê a ele um `slug` único, com letras minúsculas, números e hífens. Ele define o endereço: `/projetos/<slug>/`.
-4. Rode `npm run build`. O TypeScript avisa se faltar algum campo.
+4. Se tiver capturas de tela, salve em `public/projetos/<slug>/` e preencha `imagens`. A primeira aparece no card e no topo da página. Sem imagens, basta tirar o campo.
+5. Rode `npm run build`. O TypeScript avisa se faltar algum campo.
 
 O card, os filtros por tecnologia e a página do projeto são criados automaticamente. Para uma tecnologia aparecer como um único filtro, escreva o nome dela igual em todos os projetos. A descrição de cada campo está em `src/dados/tipos.ts`.
 
@@ -58,10 +59,10 @@ Antes da primeira publicação, abra **Settings → Pages** no GitHub e, em **So
 src/
   dados/          # textos do site: projetos e perfil
   paginas/        # página inicial, página de projeto e página não encontrada
-  componentes/    # lista com filtro e ilustração do topo
+  componentes/    # lista com filtro, galeria de telas e destaque do topo
   rotas.tsx       # navegação entre páginas
   estilos.css     # visual, com tema claro e escuro
-public/           # arquivos copiados sem alteração, como o currículo
+public/           # arquivos copiados sem alteração, como o currículo e as telas
 vite.config.ts    # build, com um HTML para cada página
 ```
 

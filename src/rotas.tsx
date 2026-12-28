@@ -27,6 +27,17 @@ export function irParaAncora() {
 }
 
 function navegar(destino: URL) {
+  const trocaDePagina = normalizar(destino.pathname) !== normalizar(window.location.pathname)
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Transição suave entre páginas, nos navegadores que têm esse recurso.
+  if (trocaDePagina && !semMovimento && 'startViewTransition' in document) {
+    document.startViewTransition(() => mostrar(destino))
+  } else {
+    mostrar(destino)
+  }
+}
+
+function mostrar(destino: URL) {
   window.history.pushState(null, '', destino)
   avisar()
   if (destino.hash) {

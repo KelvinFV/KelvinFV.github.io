@@ -4,11 +4,305 @@ import type { Projeto } from './tipos'
 // e a página são criados a partir daqui. A ordem da lista é a ordem no site.
 export const projetos: Projeto[] = [
   {
+    slug: 'cashflow-api',
+    nome: 'CashFlow',
+    resumo:
+      'App de finanças pessoais que importa o extrato do banco em CSV, separa os gastos por categoria e mostra em um painel para onde foi o dinheiro.',
+    repositorio: 'https://github.com/KelvinFV/cashflow-api',
+    imagens: [
+      {
+        arquivo: '/projetos/cashflow-api/painel.webp',
+        largura: 1264,
+        altura: 859,
+        legenda: 'Painel do mês',
+        alt: 'Painel do CashFlow com receitas, despesas e saldo do mês, gráfico de gastos por categoria e lista dos lugares com maior gasto',
+      },
+      {
+        arquivo: '/projetos/cashflow-api/evolucao.webp',
+        largura: 1264,
+        altura: 859,
+        legenda: 'Evolução em 12 meses e orçamentos',
+        alt: 'Gráfico de barras com receitas e despesas de janeiro a dezembro de 2026, ao lado dos orçamentos do mês',
+      },
+      {
+        arquivo: '/projetos/cashflow-api/importacao.webp',
+        largura: 1264,
+        altura: 859,
+        legenda: 'Prévia da importação de um CSV',
+        alt: 'Prévia da importação com 32 linhas: 31 novas, nenhuma duplicada e 1 com erro',
+      },
+      {
+        arquivo: '/projetos/cashflow-api/celular.webp',
+        largura: 375,
+        altura: 812,
+        legenda: 'No celular, com o tema escuro',
+        alt: 'Painel do CashFlow em uma tela de celular, no tema escuro, com o menu na parte de baixo',
+      },
+    ],
+    tecnologias: [
+      'Java',
+      'Spring Boot',
+      'Spring Security',
+      'PostgreSQL',
+      'Flyway',
+      'React',
+      'TypeScript',
+      'GitHub Actions',
+    ],
+    destaques: [
+      'Prévia do CSV com linhas novas, duplicadas e com erro, sem gravar nada antes da confirmação',
+      'Duas compras iguais no mesmo dia não são tratadas como duplicata',
+      'Cada usuário só vê os próprios dados, com proteção também no banco',
+    ],
+    visaoGeral: [
+      'O CashFlow importa extratos e faturas em CSV, categoriza as transações por regras e mostra em um painel as receitas, as despesas e o saldo do mês. O painel também traz os gastos por categoria, os cinco lugares com maior gasto, a evolução em 12 meses e a comparação com a média de até três meses anteriores.',
+      'Também dá para definir orçamentos por categoria e mês, com aviso a partir de 80% do limite, e criar metas. As colunas de cada banco podem ser salvas como perfil, e as regras podem ser reaplicadas às transações antigas sem mexer nas categorias escolhidas à mão.',
+      'O projeto roda no computador e não tem versão online. Para explorar sem cadastro, há um modo demo local com um ano de dados fictícios.',
+    ],
+    arquitetura: {
+      texto:
+        'A API é um monólito Spring Boot organizado por módulo, com PostgreSQL e migrações Flyway. O frontend em React consome essa API. Na importação de um extrato, os dados seguem este caminho:',
+      fluxo: [
+        { nome: 'Extrato em CSV', descricao: 'enviado pela tela em React' },
+        { nome: 'Análise e prévia', descricao: 'sugere as colunas e confere cada linha, sem gravar' },
+        { nome: 'Confirmação', descricao: 'lê o arquivo e confere tudo de novo' },
+        { nome: 'PostgreSQL', descricao: 'grava as linhas novas em uma transação só' },
+        { nome: 'Painel', descricao: 'mostra os totais somados em SQL' },
+      ],
+      modulos: [
+        { nome: 'auth', descricao: 'Cadastro, login e JWT' },
+        { nome: 'demo', descricao: 'Visitantes e limpeza dos dados' },
+        { nome: 'limites', descricao: 'Limite de tentativas e espaço do banco' },
+        { nome: 'contas', descricao: 'Conta corrente, cartão e carteira' },
+        { nome: 'categorias', descricao: 'Categorias e regras de categorização' },
+        { nome: 'transacoes', descricao: 'Despesas e receitas' },
+        { nome: 'importacao', descricao: 'Análise, prévia, gravação e perfis de CSV' },
+        { nome: 'orcamentos', descricao: 'Limites de gasto por categoria e mês' },
+        { nome: 'metas', descricao: 'Metas com valor e prazo' },
+        { nome: 'relatorios', descricao: 'Totais do painel, somados em SQL' },
+      ],
+    },
+    decisoes: [
+      {
+        titulo: 'Isolamento por usuário, com 404',
+        texto:
+          'Um registro de outro usuário responde 404, igual a um que não existe, porque um 403 confirmaria que ele existe. Chaves estrangeiras compostas impedem, no próprio banco, ligar dados de usuários diferentes.',
+      },
+      {
+        titulo: 'Duplicatas por contagem',
+        texto:
+          'Transações com a mesma data, valor e descrição são contadas: se o banco já tem N iguais, só as N primeiras do arquivo são duplicadas. Dois cafés do mesmo preço no mesmo dia entram os dois, e importar o arquivo de novo não repete nenhum.',
+      },
+      {
+        titulo: 'Prévia sem guardar o arquivo',
+        texto:
+          'Um extrato é um dado sensível, então a prévia não grava nada. Na confirmação, a tela envia o arquivo de novo e a API refaz a conferência.',
+      },
+      {
+        titulo: 'Dinheiro em centavos',
+        texto: 'Os valores são números inteiros, porque double acumularia erro nas somas.',
+      },
+      {
+        titulo: 'Relatórios somados em SQL',
+        texto:
+          'O banco soma e agrupa os valores, sem carregar milhares de transações em Java. Cada consulta é cancelada se passar de 5 segundos.',
+      },
+      {
+        titulo: 'Regras reaplicadas em um único UPDATE',
+        texto:
+          'O comando confere de novo se a categoria foi escolhida à mão, então uma edição simultânea não é sobrescrita.',
+      },
+      {
+        titulo: 'Conflitos decididos pelo banco',
+        texto:
+          'Nomes, e-mails e orçamentos repetidos respondem 409 com base nas restrições únicas. Uma checagem feita só no código deixaria passar duas requisições simultâneas.',
+      },
+      {
+        titulo: 'PostgreSQL local em vez de Testcontainers',
+        texto:
+          'Imagens Docker ocupam muito disco. Os testes usam um banco separado no PostgreSQL da máquina, e não um substituto em memória.',
+      },
+    ],
+    comoRodar: {
+      requisitos:
+        'JDK 25 ou mais novo, PostgreSQL 17 local e Node 24 (24.15 ou mais novo). O Maven vem pelo wrapper do projeto. Os comandos abaixo são para PowerShell; o README do repositório traz os de Linux e macOS.',
+      passos: [
+        {
+          titulo: 'Clone o projeto e abra o psql',
+          codigo:
+            'git clone https://github.com/KelvinFV/cashflow-api.git\ncd cashflow-api\n& "C:\\Program Files\\PostgreSQL\\17\\bin\\psql.exe" -U postgres',
+        },
+        {
+          titulo: 'Crie os bancos no psql',
+          codigo:
+            "CREATE USER cashflow WITH PASSWORD 'cashflow_local';\nCREATE DATABASE cashflow OWNER cashflow;\nCREATE DATABASE cashflow_test OWNER cashflow;",
+          texto:
+            'Essa senha é só para desenvolvimento. O Flyway cria as tabelas quando a aplicação sobe. Para sair do psql, digite \\q.',
+        },
+        {
+          titulo: 'Suba a API',
+          codigo: 'cd backend\n.\\mvnw.cmd spring-boot:run',
+          texto: 'A API fica em http://localhost:8080.',
+        },
+        {
+          titulo: 'Abra o frontend em outro terminal, na pasta do projeto',
+          codigo: 'cd frontend\nnpm install\nnpm run dev',
+          texto:
+            'Abra http://localhost:5173 e crie um cadastro. A pasta samples/ tem arquivos CSV fictícios para testar a importação.',
+        },
+        {
+          titulo: 'Se preferir, use o modo demo',
+          texto:
+            'Ele permite entrar como visitante, com um ano de dados fictícios. O README do repositório mostra como ligá-lo no seu computador.',
+        },
+      ],
+    },
+    testes:
+      'São 1.320 testes no backend e 874 no frontend. Os de integração usam PostgreSQL real. O GitHub Actions roda todos a cada push na main e a cada pull request, e também monta a imagem Docker e a testa com 512 MB de memória.',
+    limitacoes: [
+      'Não há versão online: o projeto roda no computador.',
+      'Não há recuperação de senha nem refresh token.',
+      'O CSV ainda não aceita valor sem sinal com uma coluna separada de débito e crédito.',
+      'Uma transferência entre contas conta como despesa em uma e receita na outra.',
+      'O progresso das metas é informado à mão.',
+    ],
+  },
+  {
+    slug: 'combustiveis-anp',
+    nome: 'Preços de Combustíveis',
+    resumo:
+      'Pipeline e painel de dados sobre os preços de gasolina comum, etanol e diesel S-10 pesquisados pela ANP em postos de todo o país, de dezembro de 2024 a novembro de 2026.',
+    repositorio: 'https://github.com/KelvinFV/combustiveis-anp',
+    imagens: [
+      {
+        arquivo: '/projetos/combustiveis-anp/resumo.webp',
+        largura: 1200,
+        altura: 840,
+        legenda: 'Preço mediano e evolução mês a mês',
+        alt: 'Resumo do painel com o preço mediano de gasolina, etanol e diesel em novembro de 2026 e um gráfico de linhas mês a mês',
+      },
+      {
+        arquivo: '/projetos/combustiveis-anp/etanol-gasolina.webp',
+        largura: 1200,
+        altura: 840,
+        legenda: 'Etanol abaixo de 70% da gasolina, por estado',
+        alt: 'Mapa de calor por estado e mês, com pontos nos meses em que o etanol custou menos de 70% da gasolina',
+      },
+      {
+        arquivo: '/projetos/combustiveis-anp/cidades-mg.webp',
+        largura: 1200,
+        altura: 840,
+        legenda: 'Diferença de preço na mesma cidade',
+        alt: 'Posto mais barato e mais caro de Belo Horizonte na mesma semana, com o preço da gasolina de cada um',
+      },
+    ],
+    tecnologias: ['Python', 'SQL', 'DuckDB', 'Parquet', 'Streamlit', 'GitHub Actions'],
+    destaques: [
+      '1,67 milhão de linhas lidas, sem precisar de servidor de banco',
+      'Uma consulta SQL para cada pergunta respondida no painel',
+      'O diesel S-10 subiu nas 27 unidades da federação no período',
+    ],
+    visaoGeral: [
+      'O painel mostra como os preços variaram em cada estado, onde se paga mais e menos, quando o etanol custou menos de 70% da gasolina, quanto a bandeira do posto pesa no preço e quanto se economiza escolhendo o posto certo em cidades de Minas Gerais.',
+      'No país, a mediana do diesel S-10 foi de R$ 6,08 em dezembro de 2024 para R$ 7,25 em novembro de 2026. Mato Grosso do Sul teve etanol abaixo de 70% da gasolina nos 24 meses. Em Belo Horizonte, a diferença entre a gasolina mais cara e a mais barata foi de R$ 1,03 por litro na semana mediana.',
+    ],
+    arquitetura: {
+      texto:
+        'O pipeline baixa os arquivos da ANP, limpa e confere os dados com SQL no DuckDB e gera arquivos Parquet pequenos, que ficam no repositório. O painel em Streamlit lê só esses arquivos.',
+      fluxo: [
+        { nome: 'CSV da ANP', descricao: 'links listados em um manifesto' },
+        { nome: 'DuckDB', descricao: 'transformação e qualidade em SQL' },
+        { nome: 'Parquet por posto', descricao: 'dados limpos, só no computador' },
+        { nome: 'Agregados', descricao: 'cerca de 0,6 MB no repositório' },
+        { nome: 'Painel', descricao: 'Streamlit com as consultas de sql/' },
+      ],
+      modulos: [
+        { nome: 'src/combustiveis/', descricao: 'Download, transformação, qualidade e linha de comando' },
+        { nome: 'sql/', descricao: 'Uma consulta por pergunta' },
+        { nome: 'data/agregados/', descricao: 'Dados que o painel lê' },
+        { nome: 'manifesto/fontes.csv', descricao: 'Mês, grupo e link de cada arquivo da ANP' },
+        { nome: 'tests/', descricao: 'Testes com uma amostra fictícia, sem internet' },
+      ],
+    },
+    decisoes: [
+      {
+        titulo: 'DuckDB e Parquet, sem servidor',
+        texto: 'O volume cabe com folga em um computador comum.',
+      },
+      {
+        titulo: 'Carga repetível',
+        texto:
+          'Cada arquivo gera um Parquet próprio, substituído por inteiro. Rodar duas vezes não duplica dados nem baixa de novo o que já foi processado.',
+      },
+      {
+        titulo: 'Mediana, com cada posto contando uma vez por mês',
+        texto:
+          'Um posto visitado quatro vezes não pesa mais que um visitado uma vez, e valores extremos distorcem menos.',
+      },
+      {
+        titulo: 'Bandeiras comparadas dentro do município',
+        texto:
+          'Comparar médias nacionais misturaria o efeito da bandeira com o da região.',
+      },
+      {
+        titulo: 'Pouco disco',
+        texto:
+          'Só os CSVs de um mês ficam no disco por vez, e são apagados após a conversão. Os dados limpos dos 24 meses ocupam cerca de 10 MB.',
+      },
+      {
+        titulo: 'Codificação detectada em cada arquivo',
+        texto:
+          'A ANP não a documenta. Os arquivos conferidos são UTF-8 com BOM, e Latin-1 também é aceito.',
+      },
+    ],
+    comoRodar: {
+      requisitos:
+        'Python 3.11 ou mais recente. O painel funciona logo após a instalação, porque os dados agregados estão no repositório. Os comandos abaixo são para PowerShell.',
+      passos: [
+        {
+          titulo: 'Clone o repositório',
+          codigo:
+            'git clone https://github.com/KelvinFV/combustiveis-anp.git\ncd combustiveis-anp',
+        },
+        {
+          titulo: 'Instale e abra o painel',
+          codigo:
+            'py -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install -e ".[dev]"\n.\\.venv\\Scripts\\python.exe -m streamlit run streamlit_app.py',
+          texto: 'O README do repositório traz os comandos de Linux e macOS.',
+        },
+      ],
+    },
+    testes:
+      'Os testes usam pytest e uma amostra fictícia, sem internet. O pipeline também confere CNPJ, data, unidade e faixa de preço: das 1.667.506 linhas lidas, 1.111.182 são válidas, 556.318 estavam fora do escopo e 6 eram duplicatas.',
+    limitacoes: [
+      'A ANP pesquisa uma amostra de municípios e postos, que muda ao longo do tempo.',
+      'Alguns estados têm poucos postos em certos produtos.',
+      'O preço é o anunciado pelo posto, não necessariamente o pago.',
+      'As medianas não são ponderadas por volume vendido e podem diferir das médias da ANP.',
+    ],
+  },
+  {
     slug: 'dataflow-api',
     nome: 'DataFlow API',
     resumo:
       'Recebe vendas em CSV, valida cada linha, grava no PostgreSQL e entrega indicadores e alertas por API REST, CLI e dashboard em React.',
     repositorio: 'https://github.com/KelvinFV/dataflow-api',
+    imagens: [
+      {
+        arquivo: '/projetos/dataflow-api/visao-geral.webp',
+        largura: 1280,
+        altura: 860,
+        legenda: 'Indicadores do período e importação',
+        alt: 'Dashboard do DataFlow com receita total, pedidos, ticket médio, itens vendidos e a área de importação de CSV',
+      },
+      {
+        arquivo: '/projetos/dataflow-api/alertas-estoque.webp',
+        largura: 1280,
+        altura: 860,
+        legenda: 'Alertas de estoque',
+        alt: 'Lista de 13 produtos com alerta: 3 esgotados e 10 com estoque baixo',
+      },
+    ],
     tecnologias: [
       'Python',
       'FastAPI',
@@ -108,6 +402,22 @@ export const projetos: Projeto[] = [
     resumo:
       'API REST de estoque e pedidos para pequenos negócios, com autenticação JWT, controle de concorrência e um painel web simples.',
     repositorio: 'https://github.com/KelvinFV/stockflow-api',
+    imagens: [
+      {
+        arquivo: '/projetos/stockflow-api/painel.webp',
+        largura: 1280,
+        altura: 860,
+        legenda: 'Visão geral do estoque',
+        alt: 'Painel do StockFlow com produtos cadastrados, unidades em estoque, produtos para reposição e resumo de pedidos',
+      },
+      {
+        arquivo: '/projetos/stockflow-api/pedidos.webp',
+        largura: 1280,
+        altura: 860,
+        legenda: 'Pedidos e seus estados',
+        alt: 'Lista de pedidos pendentes, confirmados e cancelados, com botões para confirmar e cancelar',
+      },
+    ],
     tecnologias: [
       'Java',
       'Spring Boot',

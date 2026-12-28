@@ -1,6 +1,8 @@
-import { DisputaDeEstoque } from '../componentes/DisputaDeEstoque'
+import { Etiquetas } from '../componentes/Etiquetas'
 import { ListaProjetos } from '../componentes/ListaProjetos'
+import { Vitrine } from '../componentes/Vitrine'
 import { contato, habilidades, perfil, pesquisa } from '../dados/perfil'
+import { projetos } from '../dados/projetos'
 import { Link } from '../rotas'
 
 const semProtocolo = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
@@ -30,7 +32,7 @@ export function Inicio() {
               <Link href="/#contato">Entrar em contato</Link>
             </p>
           </div>
-          <DisputaDeEstoque />
+          <Vitrine projeto={projetos[0]} />
         </div>
       </div>
 
@@ -77,14 +79,14 @@ export function Inicio() {
       <section id="habilidades" className="faixa secao" aria-labelledby="titulo-habilidades">
         <h2 id="titulo-habilidades">Habilidades</h2>
         <p className="subtitulo">Principais linguagens e ferramentas que conheço.</p>
-        <dl className="definicoes">
+        <div className="habilidades">
           {habilidades.map((grupo) => (
             <div key={grupo.area}>
-              <dt>{grupo.area}</dt>
-              <dd>{grupo.itens.join(', ')}</dd>
+              <h3>{grupo.area}</h3>
+              <Etiquetas itens={grupo.itens} rotulo={grupo.area} />
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
       <section id="sobre" className="secao fundo" aria-labelledby="titulo-sobre">
