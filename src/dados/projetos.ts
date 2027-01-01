@@ -168,6 +168,133 @@ export const projetos: Projeto[] = [
     ],
   },
   {
+    slug: 'inflacao-ipca',
+    nome: 'Inflação no Brasil (IPCA)',
+    resumo:
+      'Pipeline em Python e painel no Power BI sobre o IPCA por categoria e região, a Selic e as expectativas do Focus, de janeiro de 2020 a novembro de 2026.',
+    repositorio: 'https://github.com/KelvinFV/inflacao-ipca',
+    imagens: [
+      {
+        arquivo: '/projetos/inflacao-ipca/visao-geral.webp',
+        largura: 1456,
+        altura: 818,
+        legenda: 'Visão geral da inflação',
+        alt: 'Painel com IPCA no mês, no ano e em 12 meses, difusão e Selic, e gráficos do IPCA e do impacto de cada grupo',
+      },
+      {
+        arquivo: '/projetos/inflacao-ipca/categorias-regioes.webp',
+        largura: 1456,
+        altura: 818,
+        legenda: 'Categorias e regiões',
+        alt: 'Tabela de variação, peso e impacto por grupo, os dez subitens que mais puxaram a inflação e o IPCA em 12 meses por local',
+      },
+      {
+        arquivo: '/projetos/inflacao-ipca/focus-juros.webp',
+        largura: 1456,
+        altura: 818,
+        legenda: 'Expectativas do Focus e juro real',
+        alt: 'Gráficos do IPCA comparado à expectativa do Focus, da surpresa de cada mês e da Selic com o juro real',
+      },
+      {
+        arquivo: '/projetos/inflacao-ipca/modelo.webp',
+        largura: 1215,
+        altura: 855,
+        legenda: 'Modelo de dados no Power BI',
+        alt: 'Diagrama com as dimensões de categoria, local e calendário ligadas às tabelas de fatos do IPCA, do Banco Central e do Focus',
+      },
+    ],
+    tecnologias: ['Python', 'SQL', 'DuckDB', 'Parquet', 'Power BI', 'DAX', 'GitHub Actions'],
+    destaques: [
+      '644.827 linhas na tabela de fatos do IPCA, com 457 categorias e 17 localidades',
+      'O índice geral bate com a série do Banco Central nos 83 meses',
+      'Painel com três páginas e 15 medidas',
+    ],
+    visaoGeral: [
+      'O projeto baixa os dados do IBGE e do Banco Central, confere os números entre as fontes e gera um modelo estrela em Parquet para o Power BI.',
+      'O painel mostra o IPCA no mês, no ano e em 12 meses, o impacto de cada grupo, os subitens que mais puxaram a inflação e as diferenças entre as localidades. Também compara o IPCA com a expectativa do Focus e calcula o juro real.',
+      'Em novembro de 2026, o IPCA foi de 0,36% no mês e de 4,82% em 12 meses. Alimentação e bebidas foi o grupo com maior impacto, de 0,37 ponto percentual.',
+    ],
+    arquitetura: {
+      texto:
+        'O pipeline tem três etapas: extrair, transformar e conferir. Ele gera cinco tabelas em Parquet, que o Power BI lê.',
+      fluxo: [
+        { nome: 'IBGE e Banco Central', descricao: 'IPCA, Selic e Focus' },
+        { nome: 'Extração', descricao: 'dados brutos e manifesto dos meses baixados' },
+        { nome: 'DuckDB', descricao: 'transformação em SQL' },
+        { nome: 'Parquet', descricao: 'cinco tabelas em modelo estrela' },
+        { nome: 'Power BI', descricao: 'três páginas e medidas em DAX' },
+      ],
+      modulos: [
+        { nome: 'src/ipca/cliente.py', descricao: 'Tempo limite, novas tentativas e limite de requisições' },
+        { nome: 'src/ipca/extrair.py', descricao: 'Consultas fatiadas, carga incremental e manifesto' },
+        { nome: 'src/ipca/transformar.py', descricao: 'Modelo estrela e validações' },
+        { nome: 'src/ipca/conferir.py', descricao: 'Conferências entre as fontes' },
+        { nome: 'powerbi/', descricao: 'Modelo e páginas do painel em arquivos de texto' },
+      ],
+    },
+    decisoes: [
+      {
+        titulo: 'Consultas fatiadas',
+        texto:
+          'A API do IBGE responde com erro acima de 100 mil valores. O projeto se limita a 40 mil e busca um mês por vez.',
+      },
+      {
+        titulo: 'Carga incremental',
+        texto:
+          'Um manifesto registra cada mês baixado. A rodada seguinte busca os meses novos e refaz o último divulgado.',
+      },
+      {
+        titulo: 'Valor ausente vira nulo, nunca zero',
+        texto:
+          'Nesta tabela, o traço do IBGE indica que o subitem não faz parte da cesta daquela localidade. O zero de verdade continua zero.',
+      },
+      {
+        titulo: 'Taxas compostas, não somadas',
+        texto:
+          'Somar variações mensais dá um número errado. Para acumular a inflação, o cálculo multiplica os fatores de cada mês.',
+      },
+      {
+        titulo: 'Focus antes da divulgação',
+        texto:
+          'Só vale a última pesquisa anterior ao dia em que o IPCA do mês saiu. Assim, a comparação não usa informação posterior.',
+      },
+      {
+        titulo: 'Painel versionado em texto',
+        texto:
+          'O formato de projeto do Power BI (.pbip) deixa cada mudança visível no histórico do Git.',
+      },
+    ],
+    comoRodar: {
+      requisitos:
+        'Python 3.12 ou mais recente para o pipeline e Power BI Desktop para o painel. Os comandos abaixo são para PowerShell.',
+      passos: [
+        {
+          titulo: 'Clone o repositório',
+          codigo: 'git clone https://github.com/KelvinFV/inflacao-ipca.git\ncd inflacao-ipca',
+        },
+        {
+          titulo: 'Instale e rode o pipeline',
+          codigo:
+            'py -m venv .venv\n.venv\\Scripts\\python -m pip install -e ".[dev]"\n.venv\\Scripts\\python -m ipca tudo',
+          texto: 'Os Parquet já estão em data/bi. Rode o pipeline para atualizá-los.',
+        },
+        {
+          titulo: 'Abra o painel',
+          texto:
+            'Abra powerbi/inflacao-ipca.pbip no Power BI Desktop. Em Transformar dados > Editar parâmetros, ajuste PastaDados para o caminho completo de data\\bi e clique em Atualizar.',
+        },
+      ],
+    },
+    testes:
+      'Os testes usam pytest e rodam sem internet. O GitHub Actions executa os testes e o ruff a cada push e pull request. O pipeline também confere os dados: a soma dos impactos dos nove grupos difere do índice geral em no máximo 0,0066, dentro da tolerância de 0,01. As medidas do Power BI foram comparadas com cálculos feitos à parte no DuckDB.',
+    limitacoes: [
+      'Não há versão online: o painel abre no Power BI Desktop.',
+      'Os dados começam em janeiro de 2020. Períodos anteriores usam outra estrutura de categorias.',
+      'O IPCA cobre 16 áreas urbanas, não todos os estados.',
+      'O juro real é uma aproximação: a Selic descontada do IPCA dos 12 meses anteriores.',
+    ],
+  },
+  {
     slug: 'combustiveis-anp',
     nome: 'Preços de Combustíveis',
     resumo:

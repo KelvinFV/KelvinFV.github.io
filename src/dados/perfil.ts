@@ -50,7 +50,7 @@ export const habilidades = [
   },
   {
     area: 'Análise de dados',
-    itens: ['Pandas', 'Matplotlib', 'Seaborn', 'Jupyter', 'Streamlit', 'Parquet'],
+    itens: ['Pandas', 'Matplotlib', 'Seaborn', 'Jupyter', 'Streamlit', 'Parquet', 'Power BI', 'DAX'],
   },
   {
     area: 'Aprendizado de máquina e NLP',

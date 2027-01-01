@@ -23,7 +23,7 @@ export function Vitrine({ projeto }: { projeto: Projeto }) {
         )}
       </div>
       <figcaption>
-        Projeto mais recente: <Link href={caminhoProjeto(projeto.slug)}>{projeto.nome}</Link>
+        Em destaque: <Link href={caminhoProjeto(projeto.slug)}>{projeto.nome}</Link>
       </figcaption>
     </figure>
   )
